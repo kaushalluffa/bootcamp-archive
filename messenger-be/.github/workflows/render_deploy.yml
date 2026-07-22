@@ -1,0 +1,35 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      RENDER_DEPLOY_URL: ${{ secrets.RENDER_DEPLOY_URL }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: 16.13  # Adjust the Node.js version as needed
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Build
+      run: npm run build  # Replace with your build command if needed
+
+    - name: Build Success and Deploy
+      if: success()  # Only run if the previous steps were successful
+      run: |
+        if [[ ${{ job.status }} == 'success' ]]; then
+          curl -X POST "$RENDER_DEPLOY_URL"
+        fi

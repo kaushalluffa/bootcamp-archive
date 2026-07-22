@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "env": "^0.0.2",
+
+    "express": "^4.18.1",
+    "node-email-validation": "^1.0.4",
+    "nodemon": "^2.0.20",
+    "uuid": "^9.0.0",
+    "validate-phone-number-node-js": "^0.0.1",
+    "validator": "^13.7.0"
+
+  },
+  "name": "instock-project-team-1-server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^7.4.0"
+  }
+}

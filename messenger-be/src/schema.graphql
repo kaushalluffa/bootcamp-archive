@@ -1,0 +1,158 @@
+scalar Date
+scalar JSON
+type User {
+  id: Int!
+  name: String
+  email: String
+  emailVerified: Date
+  image: String
+  username: String
+  createdAt: Date
+  updatedAt: Date
+  participants: [Participants]
+  messages: [Messages]
+  password: String
+  conversationId: String
+}
+
+type Participants {
+  id: Int
+  email: String
+  name: String
+  username: String
+}
+type GetConversationParticipants{
+  user:Participants
+}
+type GetConversationsResponse {
+  id: Int
+  participants: [GetConversationParticipants]
+  createdAt: Date
+  updatedAt: Date
+  isGroup: Boolean
+  groupName: String
+  muted: Boolean
+  groupProfilePicUrl: String
+  latestMessage: Messages
+}
+
+type MessageUpdate {
+  id: Int
+  conversationId: Int!
+  createdAt: Date
+  updatedAt: Date
+  body: String
+  sentToUserId: Int
+  sentByUserId: Int
+  attachments: JSON
+  isDeleted: Boolean
+  isStarred: Boolean
+  tempId: String
+  seenByIds: [Int]
+}
+type Messages {
+  id: Int!
+  conversationId: Int!
+  createdAt: Date
+  updatedAt: Date
+  body: String
+  sentToUserId: Int
+  sentByUserId: Int
+  attachments: JSON
+  isDeleted: Boolean
+  isStarred: Boolean
+  seenByIds: [Int]
+}
+type GetUsers {
+  users: [Users]
+  totalCount: Int
+}
+type Users {
+  id: Int
+  email: String
+  name: String
+  username: String
+}
+type GetConversationsOfUserId {
+  conversations: [GetConversationsResponse]
+  totalCount: Int
+}
+type GetMessagesForConversations {
+  messages: [MessageUpdate]
+  totalCount: Int
+}
+input SignupInput {
+  email: String!
+  password: String!
+  username: String!
+  name: String
+}
+enum LogInByEnum {
+  USERNAME
+  EMAIL
+}
+input LoginInput {
+  email: String
+  password: String!
+  username: String
+  logInBy: LogInByEnum
+}
+type SignupResponse {
+  success: Boolean
+  message: String
+}
+type LoginResponse {
+  success: Boolean
+  message: String
+}
+input SendMessageToUserIdInput {
+  body: String
+  conversationId: Int!
+  tempId: String
+}
+input CreateConversationInput {
+  participants: [ParticipantsInput!]!
+  groupName: String
+  groupProfilePicUrl: String
+}
+input ParticipantsInput {
+  userId: Int!
+}
+input GetConversationOfUserIdInput {
+  page: Int
+  limit: Int
+  userId: Int
+}
+type CreateConversationResponse {
+  id: Int!
+  groupName: String
+  groupProfilePicUrl: String
+  participants: [Participants]
+}
+type Query {
+  getUsers(search: String, page: Int, limit: Int): GetUsers
+  getConversationsOfUserId(
+    input: GetConversationOfUserIdInput
+  ): GetConversationsOfUserId
+  getMessagesForConversation(
+    conversationId: Int
+    page: Int
+    limit: Int
+  ): GetMessagesForConversations
+}
+
+type Mutation {
+  createConversation(
+    input: CreateConversationInput!
+  ): CreateConversationResponse
+  somethingChangesTrigger: String
+  sendMessageToUserId(input: SendMessageToUserIdInput): Messages
+  updateSeenByIds(conversationId: String): Boolean
+  signUp(input: SignupInput): SignupResponse
+  login(input: LoginInput): LoginResponse
+}
+
+type Subscription {
+  messageUpdate(conversationId: Int): MessageUpdate
+  conversationUpdate: GetConversationsResponse
+}
